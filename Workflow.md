@@ -24,7 +24,7 @@ As with Workflow v1, we still run the hourly CRON job to get the job opening.
 One Problem we face (same as the Workflow v1) is the inconsistency in the CRON job running. Github Actions CRON jobs are run inconsistently, meaning that even though we set the CRON job to run on an hourly basis at the 0th minute, Github Actions may not necessarily run it at the 0th minute hourly, and can be rather inconsistent.
 
 This leads to 2 scenarios which are problematic:
-1. Loss of job postings- Eg CRON job 1 runs at 13:10 (covering jobs from 12:10 to 13:10), and CRON job 2 runs at 14:50 (covering jobs from 13:50 to 14:50), which leads to a loss of jobs openings from 13:10 to 13:50.
+1. Loss of job postings - Eg CRON job 1 runs at 13:10 (covering jobs from 12:10 to 13:10), and CRON job 2 runs at 14:50 (covering jobs from 13:50 to 14:50), which leads to a loss of jobs openings from 13:10 to 13:50.
 2. Duplicated job postings - Eg CRON job 1 runs at 13:50 (covering jobs from 12:50 to 13:50), and CRON job 2 runs at 14:10 (covering jobs from 13:10 to 14:10), which leads to duplicated job postings (which were posted from 13:10 to 13:50).
 
 Another problem we face in production is that due to the Jobspy's implementation, posts that are reposted on LinkedIn will also come up as a job result. While this is a good feature, some companies may repost the same job posting a few times in a short time frame, which will again lead to duplicated job postings to the Telegram channel.
