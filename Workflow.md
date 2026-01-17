@@ -14,7 +14,7 @@ This may be due to the different platforms being used in our job search, which h
 We could disable some of the platforms and stick to just LinkedIn. However, this could potentially limit the jobs that we are able to find.
 Hence, a solution could be to judge the category of the job based on the job role and/or description using a LLM.
 
-# Workflow v2 (Current)
+# Workflow v2
 ## Implementation
 Based on the problems of the Workflow v1, we will go with a LLM solution - We will do a broad search based on the jobs we want to look for, de-duplicate and thereafter use a LLM to classify the job based on the job title and job description (if found). This would solve the problems from v1 and potentially find more jobs that we want. In general, we are okay with irrelevant job titles being found, since the LLM can filter them out and we do not want to lose any potential job openings that could be relevant; ie we are okay with a low Precision (meaning there can be a high number of False Positives) as long as our Recall is high (meaning we get as many of the relevant job openings as possible).
 
@@ -37,4 +37,6 @@ The main solution to the above would be to introduce some form of state to our C
 This will directly solve our problem of Duplicated job postings.
 To solve the loss of job postings, we will simply increase the `HOURS_OLD` to 2 from 1 while maintaining the hourly CRON job, so that even in the worse case scenario where CRON job 1 runs at 13:01 and CRON job 2 runs at 14:59, we are still able to capture all the job postings on an hourly basis, while using the database to prevent duplicated processing.
 
-# Workflow v3
+# Workflow v3 (Current)
+## Implementation
+Based on the problems of the Workflow v2, we will implement a Postgres service that stores the relevant details of the job posting that we have sent out already, and use it to compare against future job postings to prevent duplicated postings on our telegram channel.
