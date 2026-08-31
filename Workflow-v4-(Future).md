@@ -1,0 +1,5 @@
+While the workflow works rather steadily now, by no means is it perfect. Primarily, there can be issues if there are any prolonged interruptions that are unaddressed and would cause issues in our workflow. As our workflow now is a cron-job based workflow rather than an event-driven one, it means that filling backlogs for 'missing' jobs can be a pain, since we would have to start from scratch, rather than having the data processed at the last successful state, eg calling the job search API and having all of the retrieved jobs stored in the database, and process the LLM calls (assuming the LLM calls was the failure point).
+
+Hence, it would be nice to have an event-driven architecture rather than this current set-up. A good set-up would be something that looks like this: https://www.younisshah.com/blog/scheduled_prompts (thanks Younis for the inspiration!).
+
+We will consider moving to this in the future.
